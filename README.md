@@ -43,4 +43,60 @@ The compiler writes `.bundle/editions/<buildId>/edition.json` and `site/`. Comma
 
 The build identity covers all compiled file declarations, sizes, digests and graph edges. An audit follows an entry's complete graph, checks actual file bytes, and assesses each original material. The compiler names and accounts for copied plates separately. Issued archives contain the exact selected closure, an attribution folio, the original instrument files and a structured distribution record. Receipt compares the declared contents with the actual archive and the current authorized selection. Archives use regular ustar members.
 
-Key operations are `compileEdition`, `followEntry`, `assessRequest`, `distributionPlan`, `issuePacket` and `inspectPacket`. No external builds, systems or credentials are needed. The local application is designed for studio-authored collections and synthetic materials only.
+## Translation and adaptation chains
+
+A terminal translation licence only covers the translation itself. When a registrar registers a translation of a studio-self-produced original as a separate material, the original may never appear directly in the compiled edition (only the translation is embedded). Distribution therefore requires the **entire derivation chain**: every level from the root original to the issued work must carry its own adaptation licence, pinned to that level's exact source revision, valid for the selected channel and dates, with its instrument bytes verified. The terminal material keeps its ordinary `embed` (or `copy`) grant; the chain is checked in addition to it, outside the compiled closure, so absent originals are still verified.
+
+Declare a derivation edge on a package material with the canonical fields:
+
+```json
+{
+  "id": "welcome-zh",
+  "title": "Entrance Letter · Chinese translation",
+  "creator": "Mira Wen (original); Chen Lu (translation)",
+  "type": "prose",
+  "file": "welcome.zh.txt",
+  "derivedFrom": "welcome",
+  "relation": "translation"
+}
+```
+
+`relation` is one of `translation`, `adaptation`, `derivative` or `original` (aliases such as `translate`/`translated`/`adapt` are normalized). The adaptation grant for a level uses the `adapt` use token (`adaptation`, `translate`, `translation` and `derivative` are accepted aliases) and is registered on the parent/source material with `sourceDigest` pinned to the parent file's SHA-256:
+
+```json
+{
+  "id": "welcome-adapt-2026",
+  "material": "welcome",
+  "sourceDigest": "27eddec7…",
+  "document": "studio-translation-charter",
+  "credit": "Studio translation charter BR-TR-01 · Mira Wen",
+  "channels": ["proof", "gallery", "public"],
+  "uses": ["adapt"],
+  "from": "2026-01-01",
+  "until": "2026-12-31"
+}
+```
+
+The engine (`rights/chain.mjs`) walks child → parent edges with cycle protection and verifies each link with the same scope, digest and instrument checks as terminal grants. Blocking codes include `adaptation-missing`, `adaptation-grant-unknown`, `derivation-unknown`, `derivation-cycle`, `channel`, `expired`, `grant-edition`, `document-missing` and `document-changed`. Any unverified level makes the audit `allowed:false`, the issue fail with HTTP 409 (`Hold`, CLI exit status 2), and the receipt reject the packet.
+
+Alternative collection conventions are accepted: material aliases `derivesFrom`, `basedOn`, `sourceMaterial`, `translationOf`, `parentMaterial`, …; a top-level `derivations` / `chains` / `lineage` / `provenance` / `translations` array in `rights.json` (records may name several children, e.g. two translations of one original, or ordered `links`/`levels` chains); and grant markers `chainFrom` (a grant id or material id) plus `role`/`kind` relation fields. An adaptation grant pinned to a parent's exact revision is also discovered when registered under the derivative material.
+
+Packets carry structured `chains` records (and a `derivationChains` alias) on the consignment slip: root-to-terminal path, per-level child/parent, relation, adaptation grant, instrument document, pinned digests and the evaluated candidates. Every chain instrument is packed as usual through the folio index. When two translations share one lawfully licensed original, the original instrument document and its tar member/slip record are deduplicated by document id and packed exactly once, while the CREDITS folio and the chain records spell out each derivation separately (for example `welcome -> welcome-zh` and `welcome -> welcome-fr` under one `studio-translation-charter`). On receipt, `inspectPacket` re-runs the full assessment against the current collection and deep-compares the slip chain records, so a recipient verifies every level from the packed instruments and structured records rather than trusting the terminal licence. The desk's Materials inspector shows the `Derives from` field and an `Authorization chain` table with one row per level, its grant/instrument and Verified/Hold badge.
+
+A complete runnable fixture ships in [`examples/translation/`](examples/translation/README.md): two translations sharing one studio charter, plus a two-level chain (`reading -> reading-zh -> reading-zh-lit`).
+
+```bash
+node desk/cli.mjs audit   --collection examples/translation --storage .bundle/translation \
+  --entry translated-letters --channel public --date 2026-12-08
+node desk/cli.mjs issue   --collection examples/translation --storage .bundle/translation \
+  --entry translated-letters --channel public --date 2026-12-08 --output .bundle/translation.tar
+node desk/cli.mjs inspect --collection examples/translation --storage .bundle/translation \
+  --entry translated-letters --channel public --date 2026-12-08 --packet .bundle/translation.tar
+node desk/cli.mjs receive --collection examples/translation --storage .bundle/translation \
+  --entry translated-letters --channel public --date 2026-12-08 \
+  --packet .bundle/translation.tar --directory .bundle/received-translation
+```
+
+The chain behaviour is encoded in `tests/chain.test.mjs` (happy paths, shared-instrument dedup, every blocking case, tampered packets, stale authority, cycles, alias schemas, HTTP and CLI exit codes); `npm test` runs it together with the baseline suite.
+
+Key operations are `compileEdition`, `followEntry`, `assessRequest`, `evaluateChain`/`buildEdgeMap`, `distributionPlan`, `issuePacket` and `inspectPacket`. No external builds, systems or credentials are needed. The local application is designed for studio-authored collections and synthetic materials only.

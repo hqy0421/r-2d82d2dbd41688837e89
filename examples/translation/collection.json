@@ -1,0 +1,11 @@
+{
+  "title": "Translated Letters Observatory",
+  "packages": [
+    "packs/letters"
+  ],
+  "selection": {
+    "entry": "translated-letters",
+    "channel": "public",
+    "date": "2026-12-08"
+  }
+}

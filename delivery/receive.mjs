@@ -3,6 +3,7 @@ import { lstat, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { digest, InputError, relativeName } from '../intake/fields.mjs';
 import { assessRequest } from '../rights/assess.mjs';
 import { folioText, makeFolio, noticeIndex, STUDIO } from '../rights/folio.mjs';
+import { chainRecords } from '../rights/chain.mjs';
 import { SLIP, SLIP_FORMAT } from './issue.mjs';
 import { decodeTar } from './tar.mjs';
 
@@ -122,6 +123,12 @@ export async function inspectPacket(bytes, edition, catalog, registry, request) 
       slip.certificates, report.materials.map(row => row.certificate),
       'material', 'certificate-record', problems
     );
+    const expectedChains = chainRecords(report);
+    compareRecords(
+      slip.chains ?? slip.derivationChains ?? [],
+      expectedChains,
+      'material', 'chain-record', problems
+    );
     compareRecords(
       slip.documents, docs.map(({ bytes, ...row }) => row),
       'document', 'instrument-record', problems
@@ -136,6 +143,7 @@ export async function inspectPacket(bytes, edition, catalog, registry, request) 
     packetDigest: digest(bytes),
     memberCount: members.size,
     totalBytes: bytes.length,
+    chains: report.materials.map(row => row.chain).filter(Boolean),
     problems
   };
 }

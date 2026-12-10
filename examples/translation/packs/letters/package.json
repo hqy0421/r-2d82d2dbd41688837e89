@@ -1,0 +1,57 @@
+{
+  "id": "translated-letters",
+  "title": "Translated Letters Pack",
+  "edition": "Translation chain demo 1",
+  "materials": [
+    {
+      "id": "welcome",
+      "title": "Entrance Letter (original)",
+      "creator": "Mira Wen",
+      "type": "prose",
+      "file": "welcome.txt"
+    },
+    {
+      "id": "welcome-zh",
+      "title": "Entrance Letter · Chinese translation",
+      "creator": "Mira Wen (original); Chen Lu (translation)",
+      "type": "prose",
+      "file": "welcome.zh.txt",
+      "derivedFrom": "welcome",
+      "relation": "translation"
+    },
+    {
+      "id": "welcome-fr",
+      "title": "Entrance Letter · French translation",
+      "creator": "Mira Wen (original); Elodie Marchand (translation)",
+      "type": "prose",
+      "file": "welcome.fr.txt",
+      "derivedFrom": "welcome",
+      "relation": "translation"
+    },
+    {
+      "id": "reading",
+      "title": "Reading Room Letter (original)",
+      "creator": "Mira Wen",
+      "type": "prose",
+      "file": "reading.txt"
+    },
+    {
+      "id": "reading-zh",
+      "title": "Reading Room Letter · Chinese first translation",
+      "creator": "Mira Wen (original); Lin Yao (translation)",
+      "type": "prose",
+      "file": "reading.zh.txt",
+      "derivedFrom": "reading",
+      "relation": "translation"
+    },
+    {
+      "id": "reading-zh-lit",
+      "title": "Reading Room Letter · Literary Chinese second translation",
+      "creator": "Lin Yao (first translation); Su Bai (literary adaptation)",
+      "type": "prose",
+      "file": "reading.zh-lit.txt",
+      "derivedFrom": "reading-zh",
+      "relation": "adaptation"
+    }
+  ]
+}

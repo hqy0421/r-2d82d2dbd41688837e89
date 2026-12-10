@@ -1,0 +1,138 @@
+{
+  "documents": [
+    {
+      "id": "studio-translation-charter",
+      "file": "instruments/studio-translation-charter.txt",
+      "sha256": "79625e10f4b6e9529e8b5c40b416a35bd1abb22e0dcfaf67897e167a178249ab"
+    },
+    {
+      "id": "welcome-zh-letter",
+      "file": "instruments/welcome-zh-letter.txt",
+      "sha256": "28f89a46cca221addfd24e64481344e7f554b655f6a0b9a10a141130c690820a"
+    },
+    {
+      "id": "welcome-fr-letter",
+      "file": "instruments/welcome-fr-letter.txt",
+      "sha256": "943ce1743d7f207ea1c5baa0640cba900347d18f50a3efaf2e632f332eecb93e"
+    },
+    {
+      "id": "reading-adaptation",
+      "file": "instruments/reading-adaptation.txt",
+      "sha256": "5cf90ad5ee02588e67ba2aa86fbcb529a483b7e07f95fab597795610fd3f864f"
+    },
+    {
+      "id": "zh-lit-adaptation",
+      "file": "instruments/zh-lit-adaptation.txt",
+      "sha256": "f43bddaff85e434399062af67ee1c0fed075a54615ae770db120c81dfe78b7be"
+    },
+    {
+      "id": "reading-zh-lit-letter",
+      "file": "instruments/reading-zh-lit-letter.txt",
+      "sha256": "125275e88ca75b6bc4c41f6e80d244480aae80697004361687a4facf6c5ebca9"
+    }
+  ],
+  "grants": [
+    {
+      "id": "welcome-adapt-2026",
+      "material": "welcome",
+      "sourceDigest": "27eddec754c210349f77e0e9f95c4281ee387cf40225ccd2ece99c2c95377ceb",
+      "document": "studio-translation-charter",
+      "credit": "Studio translation charter BR-TR-01 · Mira Wen",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "adapt"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "welcome-zh-2026",
+      "material": "welcome-zh",
+      "sourceDigest": "3a98162bcfcd0198911f9a3c190d7bb0682b7158f427ba4c4b91473d0d6a6dd9",
+      "document": "welcome-zh-letter",
+      "credit": "Chinese translation by Chen Lu",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "embed"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "welcome-fr-2026",
+      "material": "welcome-fr",
+      "sourceDigest": "9281a11039e960e06592fc5495ff9b951272da21aaca359846c54586e9c90e6b",
+      "document": "welcome-fr-letter",
+      "credit": "French translation by Elodie Marchand",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "embed"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "reading-zh-adapt-2026",
+      "material": "reading",
+      "sourceDigest": "4bba09b28654de3f4bf64f094f5cfa2e04b27574728a862dd8f5724442227879",
+      "document": "reading-adaptation",
+      "credit": "Reading original adaptation BR-TR-RD-01 · Mira Wen to Lin Yao",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "adapt"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "reading-zh-lit-adapt-2026",
+      "material": "reading-zh",
+      "sourceDigest": "01001391b000c7f84948a0a498988030010f0da7a38a583f8b8f887e25d32080",
+      "document": "zh-lit-adaptation",
+      "credit": "Second-level adaptation BR-TR-RD-02 · Lin Yao to Su Bai",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "adapt"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "reading-zh-lit-2026",
+      "material": "reading-zh-lit",
+      "sourceDigest": "adf41ce3a56c4c2be53c65073e8c2080ed9591ac8d57a227558e4e4d7fc87478",
+      "document": "reading-zh-lit-letter",
+      "credit": "Literary Chinese second translation by Su Bai",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "embed"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    }
+  ]
+}

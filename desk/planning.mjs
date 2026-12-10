@@ -22,10 +22,19 @@ function collectAction(table, failure, report, materials) {
   }
   action.entries.add(report.request.entry);
   for (const file of failure.files) action.files.add(file);
-  for (const grant of materials.get(failure.material)?.considered ?? []) {
-    if (grant.reasons.some(reason => reason.code === failure.code)) {
-      action.grants.add(grant.id);
-      action.documents.add(grant.document);
+  const decision = materials.get(failure.material);
+  const optionSets = [decision?.considered ?? []];
+  for (const link of decision?.chain?.links ?? []) {
+    optionSets.push(link.considered ?? []);
+    if (link.reasons?.includes(failure.code) && link.grant) action.grants.add(link.grant);
+    if (link.reasons?.includes(failure.code) && link.document) action.documents.add(link.document);
+  }
+  for (const grants of optionSets) {
+    for (const grant of grants) {
+      if (grant.reasons.some(reason => reason.code === failure.code)) {
+        action.grants.add(grant.id);
+        if (grant.document) action.documents.add(grant.document);
+      }
     }
   }
 }

@@ -2,6 +2,7 @@ import { selection } from '../intake/recipe.mjs';
 import { followEntry, topology, usageLedger } from '../graph/reach.mjs';
 import { inspectBytes, traceAsset } from '../graph/inspection.mjs';
 import { resolveMaterial } from './match.mjs';
+import { chainRecords } from './chain.mjs';
 
 export function blockers(files, decisions) {
   const failures = [];
@@ -53,6 +54,7 @@ export async function assessRequest(edition, catalog, registry, raw) {
       failures,
       files,
       materials: decisions,
+      chains: chainRecords({ materials: decisions }),
       topology: topology(edition, closure)
     },
     physical

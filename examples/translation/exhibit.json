@@ -1,0 +1,24 @@
+{
+  "title": "Translated Letters Observatory",
+  "entries": [
+    {
+      "id": "translated-letters",
+      "title": "Translated Letters",
+      "card": "translated-letters"
+    }
+  ],
+  "cards": [
+    {
+      "id": "translated-letters",
+      "title": "Letters in Translation",
+      "paragraphs": [
+        "welcome-zh",
+        "welcome-fr",
+        "reading-zh-lit"
+      ],
+      "plates": [],
+      "inline": [],
+      "details": []
+    }
+  ]
+}

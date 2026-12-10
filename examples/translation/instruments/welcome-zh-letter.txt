@@ -1,0 +1,11 @@
+Chinese Translation Letter BR-TR-ZH-01
+
+Translator Chen Lu warrants the Chinese translation "welcome-zh" of the
+studio original Entrance Letter and grants BundleRights permission to embed
+this translation text in the compiled Translated Letters edition for proof,
+gallery and public distribution throughout 2026.
+
+This terminal translation licence is valid only together with the studio
+translation charter BR-TR-01 that authorizes the underlying adaptation of
+the original welcome material. The grant is pinned to the exact SHA-256
+revision of welcome.zh.txt registered in rights.json.

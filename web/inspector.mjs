@@ -59,6 +59,36 @@ function grantDetails(target, certificate) {
   ]));
 }
 
+function chainDetails(target, chain) {
+  if (!chain || !chain.links.length) return;
+  add(target, 'h4', 'Authorization chain');
+  add(target, 'p', chain.complete
+    ? 'Every derivation level has a valid adaptation instrument, checked against its pinned revision, channel and dates.'
+    : 'The chain is incomplete; distribution is held until every level is licensed.', 'quiet');
+  const path = add(target, 'p', null, 'chain-path');
+  chain.path.forEach((material, index) => {
+    if (index) path.append(node('span', ' → ', 'edge-kind'));
+    path.append(node('code', material));
+  });
+  const rows = chain.links.map(link => [
+    node('code', link.parent + ' → ' + link.child),
+    link.relation,
+    link.grant ?? '—',
+    link.document ?? '—',
+    link.verified
+      ? badge('Verified', 'good')
+      : badge(link.reasons.map(reason).join(', ') || 'Hold', 'bad')
+  ]);
+  target.append(table(['Derivation', 'Relation', 'Adaptation grant', 'Instrument', 'Level'], rows));
+  if (chain.terminal) {
+    target.append(define([
+      ['Terminal translation grant', chain.terminal.grant],
+      ['Terminal instrument', chain.terminal.document],
+      ['Terminal effective days', chain.terminal.from + ' through ' + chain.terminal.until]
+    ]));
+  }
+}
+
 export function materialDetails(target, row, crossLink) {
   add(target, 'h3', row.descriptor?.title ?? row.material);
   const original = row.descriptor;
@@ -69,6 +99,9 @@ export function materialDetails(target, row, crossLink) {
       ['Creator', original.creator],
       ['Original file', original.source],
       ['Original digest', node('code', original.sha256)],
+      ['Derives from', original.derivedFrom
+        ? original.derivedFrom + ' (' + original.derivationRelation + ')'
+        : '—'],
       ['Uses in this entrance', row.uses.join(', ')]
     ]));
   }
@@ -77,6 +110,7 @@ export function materialDetails(target, row, crossLink) {
     add(target, 'h4', 'Permission held');
     target.append(ordinaryList(row.reasons.map(reason)));
   }
+  chainDetails(target, row.chain);
   const appearances = row.appearances.map(item => [
     action(item.file, () => crossLink('files', item.file)), item.use, item.source
   ]);

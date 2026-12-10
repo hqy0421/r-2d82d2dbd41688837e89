@@ -3,6 +3,7 @@ import {
   digest, id, indexed, InputError, list, lookup, oneOf, readJson,
   readLocal, record, relativeName, stableOrder, string, unique
 } from './fields.mjs';
+import { normalizeRelation } from './recipe.mjs';
 
 export const MATERIAL_TYPES = ['prose', 'caption', 'illustration'];
 const fileTypes = {
@@ -10,6 +11,37 @@ const fileTypes = {
   caption: ['.txt'],
   illustration: ['.svg', '.png', '.jpg']
 };
+
+// Fields on a package material that declare the work it was derived from
+// (typically a translation of a self-produced original). The canonical field
+// is `derivedFrom`; the aliases let collections written against other
+// conventions register the same link.
+const DERIVED_FROM_FIELDS = [
+  'derivedFrom', 'derivesFrom', 'basedOn', 'based_on', 'sourceMaterial',
+  'translationOf', 'translatedFrom', 'originalMaterial', 'parentMaterial',
+  'parent', 'derivativeOf'
+];
+const RELATION_FIELDS = ['relation', 'derivationRelation', 'derivation', 'kind', 'mode'];
+
+function readDerivation(input, materialId) {
+  let parent = null;
+  for (const field of DERIVED_FROM_FIELDS) {
+    if (!Object.hasOwn(input, field) || input[field] === null || input[field] === undefined) continue;
+    const ref = id(input[field], materialId + '.' + field);
+    if (parent !== null && parent !== ref) {
+      throw new InputError(materialId, 'a material can declare only one derivation parent');
+    }
+    parent = ref;
+  }
+  if (!parent) return null;
+  let relation = 'translation';
+  for (const field of RELATION_FIELDS) {
+    if (!Object.hasOwn(input, field) || input[field] === null || input[field] === undefined) continue;
+    relation = normalizeRelation(input[field], materialId + '.' + field);
+    break;
+  }
+  return { parent, relation };
+}
 
 function mediaType(file) {
   const ext = path.posix.extname(file);
@@ -31,6 +63,7 @@ async function openMaterial(root, pkg, input, unavailable) {
     throw new InputError(materialId, 'file extension disagrees with material type');
   }
   const source = pkg.directory + '/' + name;
+  const derivation = readDerivation(input, materialId);
   const metadata = {
     id: materialId,
     title: string(input.title, materialId + '.title'),
@@ -38,7 +71,9 @@ async function openMaterial(root, pkg, input, unavailable) {
     package: pkg.id,
     source,
     type,
-    media: mediaType(name)
+    media: mediaType(name),
+    derivedFrom: derivation?.parent ?? null,
+    derivationRelation: derivation?.relation ?? null
   };
   let bytes;
   try {
@@ -92,6 +127,8 @@ export class Catalog {
       source: item.source,
       sha256: item.sha256,
       length: item.length,
+      derivedFrom: item.derivedFrom ?? null,
+      derivationRelation: item.derivationRelation ?? null,
       problem: item.problem ?? null
     };
   }

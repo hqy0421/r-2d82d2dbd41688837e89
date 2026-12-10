@@ -57,16 +57,25 @@ export function instrumentCoverage(registry, report) {
     const selected = [];
     const considered = [];
     for (const decision of report.materials) {
-      const options = decision.considered.filter(option => option.document === doc.id);
-      for (const option of options) {
-        considered.push({
-          material: decision.material,
-          grant: option.id,
-          eligible: option.reasons.length === 0,
-          reasons: option.reasons.map(reason => reason.code)
-        });
+      const optionSets = [decision.considered];
+      for (const link of decision.chain?.links ?? []) {
+        if (Array.isArray(link.considered)) optionSets.push(link.considered);
       }
-      if (decision.certificate?.document === doc.id) selected.push(decision.material);
+      for (const options of optionSets) {
+        for (const option of options) {
+          if (option.document !== doc.id) continue;
+          considered.push({
+            material: decision.material,
+            grant: option.id,
+            eligible: option.reasons.length === 0,
+            reasons: option.reasons.map(reason => reason.code)
+          });
+        }
+      }
+      if (decision.certificate?.document === doc.id ||
+          decision.chain?.links.some(link => link.document === doc.id)) {
+        selected.push(decision.material);
+      }
     }
     if (considered.length) {
       rows.push({

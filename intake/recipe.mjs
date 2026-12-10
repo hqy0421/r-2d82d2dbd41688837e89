@@ -5,6 +5,50 @@ import {
 
 export const CHANNELS = ['proof', 'gallery', 'public'];
 export const USES = ['embed', 'copy'];
+// A derivation edge (translation, adaptation) is authorized by an adaptation
+// grant. 'adapt' is the canonical token; historical/alternative spellings are
+// accepted at intake and normalized to it.
+export const ADAPT_USE = 'adapt';
+export const GRANT_USE_CHOICES = [...USES, ADAPT_USE, 'adaptation', 'translate', 'translation', 'derivative'];
+const USE_ALIASES = {
+  adaptation: ADAPT_USE,
+  adaption: ADAPT_USE,
+  translate: ADAPT_USE,
+  translation: ADAPT_USE,
+  translated: ADAPT_USE,
+  derivative: ADAPT_USE,
+  derived: ADAPT_USE
+};
+
+export function normalizeUse(value) {
+  return USE_ALIASES[value] ?? value;
+}
+
+export const RELATIONS = ['translation', 'adaptation', 'derivative', 'original'];
+const RELATION_ALIASES = {
+  translate: 'translation',
+  translated: 'translation',
+  translation: 'translation',
+  adapt: 'adaptation',
+  adapted: 'adaptation',
+  adaptation: 'adaptation',
+  derivative: 'derivative',
+  derived: 'derivative',
+  original: 'original',
+  source: 'original'
+};
+
+export function normalizeRelation(value, field) {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new InputError(field, 'expected a derivation relation');
+  }
+  const key = value.trim().toLowerCase();
+  const relation = RELATION_ALIASES[key] ?? key;
+  if (!RELATIONS.includes(relation)) {
+    throw new InputError(field, 'expected one of ' + RELATIONS.join(', '));
+  }
+  return relation;
+}
 
 function references(values, field) {
   return unique(list(values, field).map(v => id(v, field)), field);

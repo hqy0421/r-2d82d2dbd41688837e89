@@ -1,6 +1,7 @@
 import { digest, InputError, stableOrder } from '../intake/fields.mjs';
 import { assessRequest } from '../rights/assess.mjs';
 import { folioText, makeFolio, noticeIndex, STUDIO } from '../rights/folio.mjs';
+import { chainRecords } from '../rights/chain.mjs';
 import { encodeTar } from './tar.mjs';
 
 export const SLIP = 'distribution.json';
@@ -49,12 +50,17 @@ export function packApproved(report, physical, registry) {
   const documents = noticeIndex(folio, registry.documents);
   for (const doc of documents) add(doc.file, doc.bytes, 'instrument');
   add('CREDITS.txt', Buffer.from(folioText(folio)), 'credits');
+  const chains = chainRecords(report);
   const slip = {
     format: SLIP_FORMAT,
     build: report.buildId,
     selection: report.request,
     start: 'site/' + report.entryFile,
     certificates: report.materials.map(item => item.certificate),
+    // Structured authorization chains let the recipient re-check every
+    // derivation level against the instruments packed in this archive.
+    chains,
+    derivationChains: chains,
     sources,
     documents: documents.map(({ bytes, ...doc }) => doc),
     contents: contents.sort((a, b) => stableOrder(a.file, b.file))

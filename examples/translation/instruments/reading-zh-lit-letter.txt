@@ -1,0 +1,12 @@
+Literary Translation Letter BR-TR-RD-03
+
+Literary adapter Su Bai warrants the second-level translation
+"reading-zh-lit" and grants BundleRights permission to embed this text in the
+compiled Translated Letters edition for proof, gallery and public
+distribution throughout 2026.
+
+This terminal translation licence completes a two-level chain: BR-TR-RD-01
+licenses reading to reading-zh, and BR-TR-RD-02 licenses reading-zh to
+reading-zh-lit. All three instruments must be present and verifiable; the
+terminal letter alone does not authorize distribution. The grant is pinned
+to the exact SHA-256 revision of reading.zh-lit.txt registered in rights.json.

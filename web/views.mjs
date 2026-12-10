@@ -22,7 +22,12 @@ const reasonLabel = {
   'document-missing': 'Instrument file is missing',
   'document-changed': 'Instrument differs from the registry',
   'document-empty': 'Instrument is empty',
-  'document-encoding': 'Instrument is unreadable'
+  'document-encoding': 'Instrument is unreadable',
+  'adaptation-missing': 'No adaptation licence for this derivation level',
+  'adaptation-grant-unknown': 'Pinned adaptation grant is not registered',
+  'derivation-unknown': 'Derivation references an unknown source material',
+  'derivation-cycle': 'Derivation chain is circular',
+  'chain-record': 'Chain record differs from current authority'
 };
 
 export function reason(code) {

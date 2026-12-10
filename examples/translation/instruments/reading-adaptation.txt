@@ -1,0 +1,11 @@
+Reading Original Adaptation BR-TR-RD-01
+
+Mira Wen, author and rights holder of the studio self-produced Reading Room
+Letter ("reading"), grants translator Lin Yao an adaptation licence to make
+the Chinese translation "reading-zh" during 2026 and to have that first-level
+translation embedded in the compiled Translated Letters edition for proof,
+gallery and public distribution.
+
+This is the first derivation level of the Reading chain. It is pinned to the
+exact SHA-256 revision of reading.txt registered in rights.json. Any later
+adaptation of reading-zh requires its own separate adaptation instrument.

@@ -1,0 +1,12 @@
+Second-Level Adaptation BR-TR-RD-02
+
+Lin Yao, translator and rights holder of the first-level Chinese translation
+"reading-zh" of the Reading Room Letter, grants literary adapter Su Bai an
+adaptation licence to produce the second-level literary Chinese version
+"reading-zh-lit" during 2026 and to have it embedded in the compiled
+Translated Letters edition for proof, gallery and public distribution.
+
+This instrument authorizes the second derivation level only. It is pinned to
+the exact SHA-256 revision of reading.zh.txt registered in rights.json. The
+upstream adaptation BR-TR-RD-01 for the original reading material remains
+required and must be verified independently.

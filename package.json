@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node desk/cli.mjs build",
     "start": "node desk/cli.mjs serve",
-    "test": "node --test tests/native.test.mjs",
+    "test": "node --test tests/native.test.mjs tests/chain.test.mjs",
     "test:browser": "node tests/browser.mjs"
   }
 }

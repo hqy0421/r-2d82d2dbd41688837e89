@@ -1,5 +1,6 @@
 import { stableOrder } from '../intake/fields.mjs';
 import { sourceFindings } from '../graph/inspection.mjs';
+import { evaluateChain } from './chain.mjs';
 
 export function checkGrant(grant, registry, material, uses, request) {
   const reasons = [];
@@ -55,11 +56,11 @@ export function resolveMaterial(catalog, registry, usage, request) {
   const considered = choices.map(grant => checkGrant(grant, registry, material, usage.uses, request));
   const eligible = considered.filter(item => item.reasons.length === 0);
   const selected = !sourceIssues.length && eligible.length ? eligible[0].id : null;
-  const reasons = new Set(sourceIssues.map(issue => issue.code));
-  if (available && !choices.length) reasons.add('no-grant');
+  const reasonCodes = new Set(sourceIssues.map(issue => issue.code));
+  if (available && !choices.length) reasonCodes.add('no-grant');
   if (!eligible.length) {
     for (const candidate of considered) {
-      for (const reason of candidate.reasons) reasons.add(reason.code);
+      for (const reason of candidate.reasons) reasonCodes.add(reason.code);
     }
   }
   let certificate = null;
@@ -67,12 +68,28 @@ export function resolveMaterial(catalog, registry, usage, request) {
     const grant = registry.grants.get(selected);
     certificate = certificateFor(grant, registry.documents.get(grant.document), material);
   }
+  // A translation/derivative material additionally needs every adaptation
+  // licence on its derivation path. The terminal translation grant alone is
+  // never enough to release the work.
+  const chain = evaluateChain({
+    catalog,
+    registry,
+    materialId: usage.material,
+    request,
+    certificate
+  });
+  if (chain) {
+    for (const code of chain.reasons) reasonCodes.add(code);
+    if (certificate) certificate.chain = chain;
+  }
+  const chainComplete = !chain || chain.complete;
   return {
     ...usage,
     descriptor: material ? catalog.describe(material.id) : null,
-    allowed: Boolean(certificate),
+    allowed: Boolean(certificate) && chainComplete,
     certificate,
-    reasons: [...reasons].sort(stableOrder),
+    chain,
+    reasons: [...reasonCodes].sort(stableOrder),
     sourceIssues,
     considered
   };

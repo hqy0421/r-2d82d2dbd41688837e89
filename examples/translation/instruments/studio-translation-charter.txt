@@ -1,0 +1,15 @@
+Studio Translation Charter BR-TR-01
+
+BundleRights exhibition studio, as rights holder of the self-produced
+Entrance Letter ("welcome" by Mira Wen), grants a non-exclusive adaptation
+licence to translate and adapt that original text into any language during
+2026, for proof, gallery and public distribution within the compiled
+Paper Observatory edition.
+
+This single charter covers every translation derived from the same registered
+original, including the Chinese translation welcome-zh and the French
+translation welcome-fr. Each translation keeps its own terminal translation
+instrument; the original charter is attached to the consignment only once.
+
+The grant is pinned to the exact SHA-256 revision of welcome.txt registered
+in rights.json.
